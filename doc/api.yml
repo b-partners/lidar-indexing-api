@@ -6,13 +6,13 @@ info:
   version: 1.0.0
 
 servers:
-  - url: https://api.example.com
+  - url: https://4htxarb3awvb4v74h5pbapdbhq0lnmia.lambda-url.eu-west-3.on.aws/
 
 paths:
   /lidar/index:
     post:
-      summary: Index a LiDAR dataset
-      description: Processes a LiDAR dataset and returns a binary LAX file
+      summary: Index a LiDAR data
+      description: Processes a LiDAR data and returns a binary LAX file
       requestBody:
         required: true
         content:
@@ -29,13 +29,6 @@ paths:
                 type: string
                 format: binary
 
-        '401':
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-
         '500':
           description: Internal Server Error
           content:
@@ -46,7 +39,6 @@ paths:
 
 components:
   schemas:
-
     ErrorResponse:
       type: object
       required:
@@ -63,5 +55,5 @@ components:
         lidarUrl:
           type: string
           format: uri
-          description: IGN LiDAR dataset URL
+          description: IGN LiDAR data URL
           example: https://link-to-lidar-data
