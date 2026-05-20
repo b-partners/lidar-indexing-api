@@ -1,0 +1,49 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Process lidar indexing
+
+Globals:
+  Function:
+    Timeout: 900
+    LoggingConfig:
+      LogFormat: JSON
+    Environment:
+      Variables:
+        ENV: !Ref Env
+        GEO_JOBS_BUCKET_NAME: !Sub '{{resolve:ssm:/geo-jobs/${Env}/s3/bucket-name}}'
+
+Parameters:
+  Env:
+    Type: String
+
+Resources:
+  LidarIndexingProcessorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      MemorySize: 1024
+      Architectures:
+        - x86_64
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins:
+            - "*"
+          AllowMethods:
+            - POST
+          AllowHeaders:
+            - "*"
+
+    Metadata:
+      Dockerfile: Dockerfile
+      DockerContext: ./lidar_indexing
+      DockerTag: python3.12-v1
+
+Outputs:
+  LidarIndexingFunctionArn:
+    Description: Lambda Function ARN
+    Value: !GetAtt LidarIndexingProcessorFunction.Arn
+
+  LidarIndexingFunctionUrl:
+    Description: Lambda Function URL
+    Value: !GetAtt LidarIndexingProcessorFunctionUrl.FunctionUrl

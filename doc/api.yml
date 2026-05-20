@@ -1,0 +1,67 @@
+openapi: 3.0.4
+
+info:
+  title: Lidar Indexing API
+  description: API that processes LiDAR indexing and returns a LAX file as binary
+  version: 1.0.0
+
+servers:
+  - url: https://api.example.com
+
+paths:
+  /lidar/index:
+    post:
+      summary: Index a LiDAR dataset
+      description: Processes a LiDAR dataset and returns a binary LAX file
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LidarIndexingRequest'
+
+      responses:
+        '200':
+          description: Binary LAX file
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+
+components:
+  schemas:
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+
+    LidarIndexingRequest:
+      type: object
+      required:
+        - lidarUrl
+      properties:
+        lidarUrl:
+          type: string
+          format: uri
+          description: IGN LiDAR dataset URL
+          example: https://link-to-lidar-data
