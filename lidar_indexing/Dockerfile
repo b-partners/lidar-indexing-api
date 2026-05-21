@@ -49,8 +49,6 @@ RUN tar -xJf /tmp/lasindex.tar.xz -C /opt/ && \
     chmod +x /opt/lasindex/lasindex64 && \
     rm /tmp/lasindex.tar.xz
 
-RUN ldd /opt/lasindex/lasindex64 | grep "not found" && echo "LIBS MANQUANTES" || echo "Toutes les libs sont OK"
-
 ENV LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH}"
 ENV PATH="/opt/lasindex:${PATH}"
 
