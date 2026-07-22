@@ -11,7 +11,8 @@ Globals:
       Variables:
         ENV: !Ref Env
         GEO_JOBS_BUCKET_NAME: !Sub '{{resolve:ssm:/geo-jobs/${Env}/s3/bucket-name}}'
-        CACHER_API_KEY: !Sub '{{resolve:ssm:/geo-jobs/${Env}/cacher/api/key}}'
+        CACHER_API_KEY: !Sub '{{resolve:ssm:/geo-jobs/prod/cacher/api/key}}'
+        CACHER_URL: !Sub '{{resolve:ssm:/geo-jobs/prod/cacher/api/url}}'
 
 Parameters:
   Env:

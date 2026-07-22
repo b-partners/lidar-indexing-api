@@ -4,7 +4,7 @@ from urllib.parse import urlencode
 import requests
 
 class CacherApi:
-    CACHER_API_URL ="https://f2oth64pknxavmnqrgtnzhh4xm0jldzv.lambda-url.eu-west-3.on.aws/cached-url"
+    CACHER_API_URL = os.environ['CACHER_URL']
     CACHER_API_KEY = os.environ['CACHER_API_KEY']
 
     def __init__(self):
