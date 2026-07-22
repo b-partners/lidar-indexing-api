@@ -7,6 +7,8 @@ from urllib.parse import urlparse
 import boto3
 import requests
 
+from cacher import CacherApi
+
 s3 = boto3.client("s3")
 BUCKET_NAME = os.environ["GEO_JOBS_BUCKET_NAME"]
 TMP_DIR = "/tmp"
@@ -21,15 +23,9 @@ def object_exists(bucket, key):
 def upload_file(bucket, key, file_path):
     s3.upload_file(file_path, bucket, key)
 
-
 def download_file(url, output_path):
-    response = requests.get(url, stream=True, timeout=300)
-    response.raise_for_status()
-
-    with open(output_path, "wb") as f:
-        for chunk in response.iter_content(chunk_size=1024 * 1024):
-            if chunk:
-                f.write(chunk)
+    cacher_api = CacherApi()
+    cacher_api.cache(url, output_path)
 
 def lambda_handler(event, context):
     try:
@@ -126,7 +122,7 @@ def lambda_handler(event, context):
             }
 
         # ---------------------------------------------------------
-        # Verify output
+        # Verify output and upload to s3 for lax caching
         # ---------------------------------------------------------
         if not os.path.exists(lax_path):
             return {
@@ -138,10 +134,6 @@ def lambda_handler(event, context):
                     "error": ".lax file was not generated"
                 })
             }
-
-        # ---------------------------------------------------------
-        # Upload to S3 (optional cache/storage)
-        # ---------------------------------------------------------
         upload_file(
             BUCKET_NAME,
             s3_key,
