@@ -54,7 +54,7 @@ ENV PATH="/opt/lasindex:${PATH}"
 
 WORKDIR /var/task
 
-COPY app.py requirements.txt ./
+COPY app.py cacher.py requirements.txt ./
 
 RUN pip3 install -r requirements.txt -t . --no-cache-dir --break-system-packages
 
